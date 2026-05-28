@@ -1,15 +1,27 @@
-# MERN Backend Setup
+Here are the step-by-step actions you took to set up your MERN backend, based on your logs and troubleshooting journey:
+## 1. Project Initialization & Dependencies
 
-## Project Description
-MERN Stack ka backend with secure MongoDB connection using Express.js.
+* Created Project Folder: You initialized your backend repository inside ~/OneDrive/Desktop/wonkru/mern-backend.
+* Configured Environment: You created a .env file to securely store environmental variables like your PORT and MONGODB_URI.
+* Added Dev Script: You configured a development script inside package.json to launch the server using nodemon server.js.
 
-## Features
-- Express Server on port 5000
-- MongoDB Atlas Connection
-- Security (Helmet, CORS)
-- Proper Folder Structure
+## 2. Server Configuration
 
-## How to Run
-```bash
-npm install
-npm run dev
+* Created Server File: You wrote the server setup inside server.js using Express.
+* Booted App: You successfully ran the command npm run dev in your Git Bash terminal using MINGW64.
+* Verified Server Port: Your terminal initially confirmed that the application was listening with the message ✅ Server is running on port 5000.
+
+## 3. Database Troubleshooting & IP Configuration
+
+* Encountered DNS Error: Your initial connection failed with a querySrv ECONNREFUSED error pointing to your MongoDB Atlas cluster.
+* Configured Network Access: You opened your MongoDB Atlas dashboard and navigated to the Network Access section.
+* Whitelisted IP Addresses: Because the direct "Allow From Anywhere" button was missing in the updated UI, you manually added the IP entry 0.0.0.0/0 with the comment "Development - Allow All" to permit global network traffic.
+
+## 4. Code Patches for Windows DNS Issue
+
+* Applied DNS Hook: Since the standard Windows DNS failed to resolve the SRV cluster address, you modified your database logic by injecting Node's dns module.
+* Forced Public DNS: You forced the application to query Google's public name servers by adding dns.setServers(['8.8.8.8', '8.8.4.4']) right before establishing your connection.
+* Cleared Crashes: By patching the connection script, you resolved the immediate crash logs (app crashed - waiting for file changes before starting...), leaving the server running stably on port 5000.
+
+Please let me know if you need to document the specific directory structure you created, or if you need help writing down the final verification tests for your setup!
+
